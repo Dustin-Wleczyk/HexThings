@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="hexthings_acceptance"
+version="1"
+displayName="Disposable HexThings Acceptance Fixture"
+[[dependencies.hexthings_acceptance]]
+modId="hexthings"
+type="required"
+versionRange="[0.2.0,)"
+ordering="AFTER"
+side="BOTH"

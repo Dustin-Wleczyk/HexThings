@@ -1,0 +1,135 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:acacia_sign"
+  },
+  "id": "hexcasting:patterns/hexthings_uiua",
+  "name": "hexthings.book.patterns.lists",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:uiua_take",
+      "input": "guide.hexthings.patterns.uiua.0.input",
+      "op_id": "hexthings:uiua_take",
+      "output": "guide.hexthings.patterns.uiua.0.output",
+      "text": "guide.hexthings.patterns.uiua.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:insert",
+      "input": "guide.hexthings.patterns.uiua.1.input",
+      "op_id": "hexthings:insert",
+      "output": "guide.hexthings.patterns.uiua.1.output",
+      "text": "guide.hexthings.patterns.uiua.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:make_range",
+      "input": "guide.hexthings.patterns.uiua.2.input",
+      "op_id": "hexthings:make_range",
+      "output": "guide.hexthings.patterns.uiua.2.output",
+      "text": "guide.hexthings.patterns.uiua.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_3",
+      "text": "guide.hexthings.patterns.uiua.3.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:uiua_drop",
+      "input": "guide.hexthings.patterns.uiua.4.input",
+      "op_id": "hexthings:uiua_drop",
+      "output": "guide.hexthings.patterns.uiua.4.output",
+      "text": "guide.hexthings.patterns.uiua.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:uiua_rotate",
+      "input": "guide.hexthings.patterns.uiua.5.input",
+      "op_id": "hexthings:uiua_rotate",
+      "output": "guide.hexthings.patterns.uiua.5.output",
+      "text": "guide.hexthings.patterns.uiua.5.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:uiua_where",
+      "input": "guide.hexthings.patterns.uiua.6.input",
+      "op_id": "hexthings:uiua_where",
+      "output": "guide.hexthings.patterns.uiua.6.output",
+      "text": "guide.hexthings.patterns.uiua.6.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:div",
+      "input": "guide.hexthings.patterns.uiua.7.input",
+      "op_id": "hexcasting:div",
+      "output": "guide.hexthings.patterns.uiua.7.output",
+      "text": "guide.hexthings.patterns.uiua.7.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:mul",
+      "input": "guide.hexthings.patterns.uiua.8.input",
+      "op_id": "hexcasting:mul",
+      "output": "guide.hexthings.patterns.uiua.8.output",
+      "text": "guide.hexthings.patterns.uiua.8.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 0,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

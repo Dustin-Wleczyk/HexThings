@@ -1,0 +1,38 @@
+plugins { id 'hex.acceptance' }
+version='0.2.0+26.3.1'
+apply from: rootProject.file('gradle/json-resources.gradle')
+repositories { maven { url='https://maven.architectury.dev/' } }
+dependencies { implementation 'dev.architectury:architectury-neoforge:22.0.5' }
+
+evaluationDependsOn('common')
+def commonSources = project('common').sourceSets.main
+def platformSources = sourceSets.named('main')
+platformSources.configure {
+ java.setSrcDirs(['neoforge/src/main/java'])
+ kotlin.setSrcDirs(['neoforge/src/main/kotlin'])
+ // Apply the existing JSON5 pipeline once across both ownership roots.
+ resources.setSrcDirs(['common/src/main/resources', 'neoforge/src/main/resources'])
+}
+tasks.named('compileKotlin') {
+ source(platformSources.map { it.java })
+ compilerOptions.moduleName = 'hexthings-platform'
+}
+dependencies {
+ compileOnly project('common')
+}
+neoForge.mods.named('hexthings') {
+ sourceSet commonSources
+}
+tasks.named('jar', Jar) {
+ from commonSources.output.classesDirs
+ // All published Kotlin package parts are in the original common module map.
+ exclude 'META-INF/hexthings-platform.kotlin_module'
+ duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.named('runAcceptanceServer') {
+ // The real mod and fixture are staged in mods/. Remove loose main outputs
+ // from the loader classpath while retaining the resolved launch libraries.
+ classpathProvider.setFrom(configurations.runtimeClasspath)
+}
+
+apply from: rootProject.file('gradle/guide-overlay.gradle')

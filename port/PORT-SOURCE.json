@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/Real-Septicake/HexThings.git",
+  "pinned_revision": "b37b0fea756314ea11e8d6feadecdeb21fc6a032",
+  "original_notice_files": {
+    "LICENSE": "485c969da50ef0445bebbc523b71164560233f844172a42b71586fd668aa5379"
+  },
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_jar": "hexthings-0.2.0+26.3.1.dev.sha256-703df685a649.jar",
+  "reference_rc3_sha256": "703df685a649f62266abe04fbaf470db95f33cd4fa049b27b7ec133946dcc9d1",
+  "upstream_author_attribution": "Real-Septicake (2025)",
+  "locked_input_manifest": "dependency-lock.json",
+  "additional_packaged_notices": []
+}

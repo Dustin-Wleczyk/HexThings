@@ -1,0 +1,122 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:iron_bars"
+  },
+  "id": "hexcasting:patterns/hexthings_hexutils",
+  "name": "hexthings.book.patterns.utils",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:noop",
+      "op_id": "hexthings:noop",
+      "patterns": [
+        {
+          "signature": "dade",
+          "startdir": "NORTH_EAST"
+        }
+      ],
+      "text": "guide.hexthings.patterns.hexutils.0.text",
+      "title": "guide.hexthings.patterns.hexutils.0.header",
+      "type": "hexcasting:manual_pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "patterns": [
+        {
+          "signature": "dadedqq",
+          "startdir": "NORTH_EAST"
+        },
+        {
+          "signature": "dadeddw",
+          "startdir": "NORTH_EAST"
+        },
+        {
+          "signature": "dadeeda",
+          "startdir": "NORTH_EAST"
+        }
+      ],
+      "text": "guide.hexthings.patterns.hexutils.1.text",
+      "title": "guide.hexthings.patterns.hexutils.1.header",
+      "type": "hexcasting:manual_pattern_nosig"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:isgreatersent",
+      "input": "",
+      "op_id": "hexthings:isgreatersent",
+      "output": "guide.hexthings.patterns.hexutils.2.output",
+      "text": "guide.hexthings.patterns.hexutils.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_3",
+      "text": "guide.hexthings.patterns.hexutils.3.text",
+      "title": "guide.hexthings.patterns.hexutils.3.title",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_4",
+      "text": "guide.hexthings.patterns.hexutils.4.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:unquote",
+      "op_id": "hexthings:unquote",
+      "text": "guide.hexthings.patterns.hexutils.5.text",
+      "title": "guide.hexthings.patterns.hexutils.5.header",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexthings:requote",
+      "op_id": "hexthings:requote",
+      "text": "guide.hexthings.patterns.hexutils.6.text",
+      "title": "guide.hexthings.patterns.hexutils.6.header",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 0,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}
