@@ -9,6 +9,7 @@
     "neoforge": "26.3.0.98",
     "java": 25
   },
+  "neoforge_compatibility": "[26.3.0.98,26.3.0.102]",
   "reference_rc3_jar": "hexthings-0.2.0+26.3.1.dev.sha256-703df685a649.jar",
   "reference_rc3_sha256": "703df685a649f62266abe04fbaf470db95f33cd4fa049b27b7ec133946dcc9d1",
   "upstream_author_attribution": "Real-Septicake (2025)",
