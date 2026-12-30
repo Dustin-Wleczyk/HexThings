@@ -2,7 +2,6 @@
 
 package io.github.real_septicake.hexthings
 
-import dev.architectury.injectables.annotations.ExpectPlatform
 import io.github.real_septicake.hexthings.registry.HexthingsRegistrar
 
 fun initRegistries(vararg registries: HexthingsRegistrar<*>) {
@@ -11,7 +10,5 @@ fun initRegistries(vararg registries: HexthingsRegistrar<*>) {
     }
 }
 
-@ExpectPlatform
-fun <T : Any> initRegistry(registrar: HexthingsRegistrar<T>) {
-    throw AssertionError()
-}
+fun <T : Any> initRegistry(registrar: HexthingsRegistrar<T>) =
+    HexthingsBindings.registries.register(registrar)

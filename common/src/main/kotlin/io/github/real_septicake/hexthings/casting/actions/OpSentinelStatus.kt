@@ -6,7 +6,7 @@ import at.petrak.hexcasting.api.casting.iota.BooleanIota
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.NullIota
 import at.petrak.hexcasting.api.casting.mishaps.MishapBadCaster
-import at.petrak.hexcasting.xplat.IXplatAbstractions
+import at.petrak.hexcasting.api.HexAPI
 import net.minecraft.server.level.ServerPlayer
 
 object OpSentinelStatus : ConstMediaAction {
@@ -15,7 +15,7 @@ object OpSentinelStatus : ConstMediaAction {
     override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
         if(env.castingEntity !is ServerPlayer)
             throw MishapBadCaster()
-        val s = IXplatAbstractions.INSTANCE.getSentinel(env.castingEntity as ServerPlayer) ?: return listOf(NullIota())
+        val s = HexAPI.instance().getSentinel(env.castingEntity as ServerPlayer) ?: return listOf(NullIota())
         return if(s.extendsRange)
             listOf(BooleanIota(true))
         else

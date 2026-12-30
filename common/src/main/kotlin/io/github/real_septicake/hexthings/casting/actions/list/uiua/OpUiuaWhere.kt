@@ -13,7 +13,7 @@ object OpUiuaWhere : ConstMediaAction {
     override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
         val l = args.getList(0, argc).toList()
         val list = mutableListOf<Iota>()
-        l.forEachIndexed { index, iota -> if(iota.isTruthy) list += DoubleIota(index.toDouble())}
+        l.forEachIndexed { index, iota -> if(iota.isTruthy(env)) list += DoubleIota(index.toDouble())}
         return listOf(ListIota(list))
     }
 }

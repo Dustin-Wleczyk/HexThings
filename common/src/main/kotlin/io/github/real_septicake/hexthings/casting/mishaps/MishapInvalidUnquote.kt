@@ -13,7 +13,8 @@ class MishapInvalidUnquote : Mishap() {
 
     override fun errorMessage(ctx: CastingEnvironment, errorCtx: Context) = error("invalid_unquote")
 
-    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: MutableList<Iota>) {
+    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: at.petrak.hexcasting.api.utils.TreeList<Iota>): at.petrak.hexcasting.api.utils.TreeList<Iota> {
         // NO-OP
+        return stack
     }
 }

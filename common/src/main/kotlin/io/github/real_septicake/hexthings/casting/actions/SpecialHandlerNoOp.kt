@@ -27,7 +27,7 @@ class SpecialHandlerNoOp : SpecialHandler {
 
     class Factory : SpecialHandler.Factory<SpecialHandlerNoOp> {
         override fun tryMatch(pattern: HexPattern, env: CastingEnvironment): SpecialHandlerNoOp? {
-            val sig = pattern.anglesSignature()
+            val sig = pattern.signature.toAnglesString()
             if(sig.startsWith("dade"))
                 return SpecialHandlerNoOp()
             return null

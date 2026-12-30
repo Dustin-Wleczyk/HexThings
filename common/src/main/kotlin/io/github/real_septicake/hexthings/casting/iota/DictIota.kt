@@ -1,120 +1,85 @@
 package io.github.real_septicake.hexthings.casting.iota
 
-import at.petrak.hexcasting.api.casting.iota.Iota
-import at.petrak.hexcasting.api.casting.iota.IotaType
-import at.petrak.hexcasting.api.casting.iota.NullIota
-import at.petrak.hexcasting.api.utils.asCompound
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.iota.*
 import at.petrak.hexcasting.api.utils.isOfTag
-import at.petrak.hexcasting.common.lib.hex.HexIotaTypes
+import io.github.real_septicake.hexthings.HexthingsBindings
+import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import io.github.real_septicake.hexthings.HexthingsTags
 import net.minecraft.ChatFormatting
-import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.Tag
-import net.minecraft.nbt.TagParser.parseTag
+import net.minecraft.nbt.*
+import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.chat.Component
+import net.minecraft.network.codec.StreamCodec
+import net.minecraft.resources.RegistryOps
 import net.minecraft.server.level.ServerLevel
 import kotlin.math.max
 
-class DictIota(val map: HashMap<String, Iota>, val deserial: MutableMap<String, Iota>) : Iota(TYPE, map) {
-    var depth = 0
-    override fun isTruthy() = map.isNotEmpty()
-
-    init {
-        for(v in map.values) {
-            depth = max(v.depth(), depth)
-        }
-    }
-
-    override fun toleratesOther(that: Iota?): Boolean {
-        return typesMatch(this, that)
-                && that is DictIota
-                && this.map === that.map
-    }
-
-    override fun serialize(): Tag {
-        val tag = CompoundTag()
-        map.onEachIndexed { i, entry ->
-            val e = CompoundTag()
-            e.putString("key", entry.key)
-            e.put("value", IotaType.serialize(entry.value))
-            tag.put(i.toString(), e)
-        }
-        return tag
-    }
-
-    override fun subIotas(): MutableIterable<Iota> {
-        return (map.values + deserial.values).toMutableList()
-    }
-
+/** Original mutable dictionary and reference equality; native codecs replace legacy NBT APIs. */
+class DictIota(val map: HashMap<String,Iota>, val deserial: MutableMap<String,Iota>) : Iota({ TYPE }) {
+    var depth = map.values.maxOfOrNull { it.depth() } ?: 0
+    override fun isTruthy(env: CastingEnvironment?) = map.isNotEmpty()
+    override fun toleratesOther(that: Iota?) = that is DictIota && map === that.map
+    override fun hashCode() = System.identityHashCode(map)
+    override fun subIotas(): MutableIterable<Iota> = (map.values + deserial.values).toMutableList()
     override fun size() = map.size * 2
-
-    operator fun get(key: Iota) = map[IotaType.serialize(key).toString()]
-    operator fun set(key: Iota, value: Iota) {
-        map[IotaType.serialize(key).toString()] = value
-        deserial[IotaType.serialize(key).toString()] = key
-        depth = max(depth, value.depth())
+    override fun display(): Component {
+        val text=Component.literal("{").withStyle(ChatFormatting.DARK_AQUA)
+        map.entries.forEachIndexed { idx,e ->
+            text.append(deserial[e.key]?.display() ?: Component.literal(e.key))
+                .append(Component.literal(" : ").withStyle(ChatFormatting.DARK_AQUA)).append(e.value.display())
+            if(idx<map.size-1)text.append(Component.literal(", ").withStyle(ChatFormatting.DARK_AQUA))
+        }
+        return text.append("}")
     }
-
+    operator fun get(key:Iota) = map[keyString(key)]
+    operator fun set(key:Iota,value:Iota) {
+        val serial=keyString(key);map[serial]=value;deserial[serial]=key;depth=max(depth,value.depth())
+    }
+    fun serialize(): Tag = TYPE.codec().codec().encodeStart(NbtOps.INSTANCE,this).orThrow
     companion object {
-        val NULL_SERIAL = IotaType.serialize(NullIota()).asString
-
-        val TYPE: IotaType<DictIota> = object : IotaType<DictIota>() {
-            override fun deserialize(tag: Tag, world: ServerLevel) = DictIota.deserialize(tag, world)
-
-            override fun display(tag: Tag): Component = DictIota.display(tag.asCompound)
-
-            override fun color(): Int {
-                return 0x1bd6cf
+        fun keyString(key:Iota):String = IotaType.TYPED_CODEC.encodeStart(NbtOps.INSTANCE,key).orThrow.toString()
+        val NULL_SERIAL by lazy { keyString(NullIota()) }
+        private fun restored(values:Map<String,Iota>, keys:Map<String,Iota>, order:List<String>):DictIota {
+            val kept=LinkedHashMap<String,Iota>();val decoded=HashMap<String,Iota>()
+            val registry = HexthingsBindings.iotaTypes()
+            for (serial in order.asSequence().filter(values::containsKey).plus(values.keys).distinct()) {
+                val value = values.getValue(serial)
+                val key=keys[serial]
+                if(key!=null && value !is NullIota && !isOfTag(registry,registry.getKey(key.type)!!,HexthingsTags.Iota.DICT_KEY_BLACKLIST)) {
+                    kept[serial]=value;decoded[serial]=key
+                }
             }
+            return DictIota(kept,decoded)
         }
-
-        fun deserialize(tag: Tag, world: ServerLevel): DictIota {
-            val ctag = tag.asCompound
-            var idx = 0
-            val map = HashMap<String, Iota>()
-            val toIota = HashMap<String, Iota>()
-            while(ctag.contains(idx.toString())) {
-                val entry = ctag[idx.toString()]!!.asCompound
-                val key = entry["key"]!!.asString
-                val deserialKey = IotaType.deserialize(parseTag(key).asCompound, world)
-                val value = IotaType.deserialize(entry["value"]?.asCompound, world)
-
-                if(deserialKey is NullIota)
-                    if(key != NULL_SERIAL) {
-                        idx++
-                        continue
+        val TYPE:IotaType<DictIota> = object:IotaType<DictIota>() {
+            private val entries=Codec.unboundedMap(Codec.STRING,IotaType.TYPED_CODEC)
+            private val data:MapCodec<DictIota> = RecordCodecBuilder.mapCodec { i ->
+                i.group(entries.fieldOf("values").forGetter { d:DictIota -> d.map },
+                    entries.fieldOf("keys").forGetter { d:DictIota -> d.deserial.filterKeys(d.map::containsKey) },
+                    Codec.STRING.listOf().optionalFieldOf("order", emptyList()).forGetter { d:DictIota -> d.map.keys.toList() }
+                ).apply(i,::restored)
+            }
+            override fun codec()=data
+            override fun streamCodec():StreamCodec<RegistryFriendlyByteBuf,DictIota> = object:StreamCodec<RegistryFriendlyByteBuf,DictIota> {
+                override fun encode(buf:RegistryFriendlyByteBuf,value:DictIota) {
+                    buf.writeVarInt(value.map.size)
+                    value.map.forEach { (serial,iota) ->
+                        buf.writeUtf(serial);IotaType.TYPED_STREAM_CODEC.encode(buf,value.deserial.getValue(serial));IotaType.TYPED_STREAM_CODEC.encode(buf,iota)
                     }
-                if(isOfTag(HexIotaTypes.REGISTRY, HexIotaTypes.REGISTRY.getKey(deserialKey.type)!!, HexthingsTags.Iota.DICT_KEY_BLACKLIST)) {
-                    idx++
-                    continue
                 }
-                if(value is NullIota) {
-                    idx++
-                    continue
+                override fun decode(buf:RegistryFriendlyByteBuf):DictIota {
+                    val count=buf.readVarInt();require(count in 0..1024) { "dictionary entry count" }
+                    val values=LinkedHashMap<String,Iota>();val keys=HashMap<String,Iota>()
+                    repeat(count) { val key=buf.readUtf();keys[key]=IotaType.TYPED_STREAM_CODEC.decode(buf);values[key]=IotaType.TYPED_STREAM_CODEC.decode(buf) }
+                    return restored(values,keys,emptyList())
                 }
-
-                map[key] = value
-                toIota[key] = deserialKey
-                idx++
             }
-            return DictIota(map, toIota)
+            override fun color()=0x1bd6cf
         }
-
-        fun display(tag: CompoundTag): Component {
-            val comp = Component.literal("{")
-                .withStyle(ChatFormatting.DARK_AQUA)
-            var idx = 0
-            while(tag.contains(idx.toString())) {
-                val entry = tag[idx.toString()]!!.asCompound
-                idx++
-                comp.append(IotaType.getDisplay(parseTag(entry["key"]!!.asString).asCompound))
-                    .append(Component.literal(" : ").withStyle(ChatFormatting.DARK_AQUA))
-                    .append(IotaType.getDisplay(entry["value"]!!.asCompound))
-                if(tag.contains(idx.toString()))
-                    comp.append(Component.literal(", ").withStyle(ChatFormatting.DARK_AQUA))
-            }
-            comp.append("}").withStyle(ChatFormatting.DARK_AQUA)
-            return comp
-        }
+        fun deserialize(tag:Tag,world:ServerLevel):DictIota = TYPE.codec().codec().parse(RegistryOps.create(NbtOps.INSTANCE,world.registryAccess()),tag).orThrow
+        fun display(tag:CompoundTag):Component = TYPE.codec().codec().parse(NbtOps.INSTANCE,tag).orThrow.display()
     }
 }

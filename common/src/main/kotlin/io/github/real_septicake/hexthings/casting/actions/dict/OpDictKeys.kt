@@ -6,7 +6,6 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import at.petrak.hexcasting.api.casting.iota.ListIota
 import io.github.real_septicake.hexthings.getDict
-import net.minecraft.nbt.TagParser.parseTag
 import kotlin.collections.List
 
 object OpDictKeys : ConstMediaAction {
@@ -14,6 +13,6 @@ object OpDictKeys : ConstMediaAction {
 
     override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
         val map = args.getDict(0, argc)
-        return listOf(ListIota(map.map.keys.map { IotaType.deserialize(parseTag(it), env.world) }))
+        return listOf(ListIota(map.map.keys.map { map.deserial.getValue(it) }))
     }
 }

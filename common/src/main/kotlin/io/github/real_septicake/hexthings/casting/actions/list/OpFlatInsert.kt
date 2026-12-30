@@ -1,6 +1,6 @@
 package io.github.real_septicake.hexthings.casting.actions.list
 
-import at.petrak.hexcasting.api.casting.SpellList
+import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.casting.asActionResult
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
@@ -20,6 +20,6 @@ object OpFlatInsert : ConstMediaAction {
             val iota = iotas.removeLast()
             list.add(idx, iota)
         }
-        return SpellList.LList(list).asActionResult
+        return listOf(ListIota(list))
     }
 }

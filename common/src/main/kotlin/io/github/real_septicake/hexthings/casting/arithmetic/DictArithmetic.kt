@@ -12,7 +12,7 @@ import at.petrak.hexcasting.api.casting.iota.IotaType
 import at.petrak.hexcasting.api.casting.iota.NullIota
 import at.petrak.hexcasting.api.casting.math.HexPattern
 import at.petrak.hexcasting.api.utils.isOfTag
-import at.petrak.hexcasting.common.lib.hex.HexIotaTypes
+import io.github.real_septicake.hexthings.HexthingsBindings
 import io.github.real_septicake.hexthings.HexthingsTags
 import io.github.real_septicake.hexthings.casting.iota.DictIota
 import io.github.real_septicake.hexthings.casting.mishaps.MishapInvalidKeyType
@@ -22,16 +22,17 @@ object DictArithmetic : Arithmetic {
 
     init {
         impls[Arithmetic.REPLACE] = mapKeyValToIota { dictIota, iota, iota2 ->
-            val key = HexIotaTypes.REGISTRY.getKey(iota.type)!!
-            if(isOfTag(HexIotaTypes.REGISTRY, key, HexthingsTags.Iota.DICT_KEY_BLACKLIST))
+            val registry = HexthingsBindings.iotaTypes()
+            val key = registry.getKey(iota.type)!!
+            if(isOfTag(registry, key, HexthingsTags.Iota.DICT_KEY_BLACKLIST))
                 throw MishapInvalidKeyType(iota.type)
-            if(iota2.type != HexIotaTypes.NULL)
+            if(iota2.type != HexthingsBindings.nullIotaType())
                 dictIota[iota] = iota2
             else
-                dictIota.map.remove(IotaType.serialize(iota).asString)
+                dictIota.map.remove(DictIota.keyString(iota))
             dictIota
         }
-        impls[Arithmetic.REMOVE] = mapKeyToIotas { dictIota, iota -> listOf(dictIota, dictIota.map.remove(IotaType.serialize(iota).asString) ?: NullIota()) }
+        impls[Arithmetic.REMOVE] = mapKeyToIotas { dictIota, iota -> listOf(dictIota, dictIota.map.remove(DictIota.keyString(iota)) ?: NullIota()) }
         impls[Arithmetic.INDEX_OF] = mapKeyToIotas { dictIota, iota -> listOf(dictIota[iota] ?: NullIota()) }
         impls[Arithmetic.ABS] = mapToIota { DoubleIota(it.map.size.toDouble()) }
     }

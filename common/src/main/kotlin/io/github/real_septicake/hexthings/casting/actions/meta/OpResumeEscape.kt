@@ -5,7 +5,7 @@ import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.eval.OperationResult
 import at.petrak.hexcasting.api.casting.eval.vm.CastingImage
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
-import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
+import io.github.real_septicake.hexthings.HexthingsBindings
 import io.github.real_septicake.hexthings.casting.mishaps.MishapInvalidUnquote
 
 object OpResumeEscape : Action {
@@ -15,13 +15,10 @@ object OpResumeEscape : Action {
         continuation: SpellContinuation
     ): OperationResult {
         val stack = image.stack.toMutableList()
-        val prev = image.userData.getCompound("hexthings_prev")
-        if(prev.isEmpty)
-            throw MishapInvalidUnquote()
-        val prevImage = CastingImage.loadFromNbt(prev, env.world)
+        val prevImage = image.getComponent(HexthingsBindings.previousImage()) ?: throw MishapInvalidUnquote()
         val newParens = prevImage.parenthesized.toMutableList()
         newParens.addAll(stack.map { CastingImage.ParenthesizedIota(it, false) })
-        val newPrevImage = prevImage.copy(parenthesized = newParens, opsConsumed = prevImage.opsConsumed + image.opsConsumed)
-        return OperationResult(newPrevImage, listOf(), continuation, HexEvalSounds.THOTH)
+        val newPrevImage = prevImage.copy(parenthesized = at.petrak.hexcasting.api.utils.TreeList.from(newParens), opsConsumed = prevImage.opsConsumed + image.opsConsumed)
+        return OperationResult(newPrevImage, listOf(), continuation, HexthingsBindings.thothSound())
     }
 }

@@ -6,7 +6,6 @@ import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.IotaType
 import at.petrak.hexcasting.api.casting.iota.ListIota
 import io.github.real_septicake.hexthings.getDict
-import net.minecraft.nbt.TagParser.parseTag
 
 object OpDictEntries : ConstMediaAction {
     override val argc = 1
@@ -15,7 +14,7 @@ object OpDictEntries : ConstMediaAction {
         val map = args.getDict(0, argc)
         val list = mutableListOf<Iota>()
         for(entry in map.map) {
-            list += ListIota(listOf(IotaType.deserialize(parseTag(entry.key), env.world), entry.value))
+            list += ListIota(listOf(map.deserial.getValue(entry.key), entry.value))
         }
         return listOf(ListIota(list))
     }

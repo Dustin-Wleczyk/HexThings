@@ -20,8 +20,7 @@ class MishapMalformedRange(val error: String, vararg v: Any) : Mishap() {
         errorCtx: Context
     ) = error("malformed_range.$error", *args)
 
-    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: MutableList<Iota>) {
-        repeat(3) { stack.removeLast() } // only used for OpRange, fine to assume
-        stack.add(ListIota(listOf(GarbageIota())))
+    override fun execute(env: CastingEnvironment, errorCtx: Context, stack: at.petrak.hexcasting.api.utils.TreeList<Iota>): at.petrak.hexcasting.api.utils.TreeList<Iota> {
+        return stack.dropRight(3).appended(ListIota(listOf(GarbageIota())))
     }
 }
