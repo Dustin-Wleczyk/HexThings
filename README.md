@@ -28,7 +28,7 @@ Hexcellular, HexFlow, heartxxy, MoreIotas for legacy string-key restoration
 
 ### Pinned local build and verification inputs
 
-- `at.petrak.hexcasting:hexcasting:1.0.0+26.3.r35.2c710261421d` (pinned-base)
+- `at.petrak.hexcasting:hexcasting:1.0.0+26.3.r35.8c7ca0dc8cf1` (pinned-base)
 
 ## Notices
 
